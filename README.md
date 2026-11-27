@@ -80,14 +80,14 @@ Dự đoán 9 Lớp Khuyết tật Wafer
 
 ---
 
-## 4. Đối chiếu Triển khai Phần cứng FPGA trên Cùng Tập dữ liệu WM-811K (Hardware Comparison on WM-811K)
+## 4. Đối chiếu Triển khai Phần cứng FPGA trên Tập dữ liệu Khuyết tật Wafer (WM-811K / Wafer Map)
 
-Bảng dưới đây đối chiếu trực tiếp thiết kế **Modified ResNet-18** của chúng tôi (**This work** — tổng hợp thực tế bằng **Xilinx Vivado 2022.2** trên chip **Zynq-7020 `xc7z020clg400-1`**) với các mô hình mạng nơ-ron khác đã được triển khai trên phần cứng **FPGA** cho **cùng bài toán và bộ dữ liệu bản đồ khuyết tật Wafer WM-811K**:
+Bảng dưới đây đối chiếu trực tiếp thiết kế **Modified ResNet-18** của chúng tôi (**This work** — tổng hợp thực tế bằng **Xilinx Vivado 2022.2** trên chip **Zynq-7020 `xc7z020clg400-1`**) với các kiến trúc mạng nơ-ron khác đã được triển khai trên phần cứng **FPGA** cho cùng bài toán phân loại bản đồ khuyết tật Wafer (**WM-811K**, **Mixed WM-38**, và **Wafer Map**):
 
 <div align="center">
 
 **TABLE I**  
-**COMPARISON WITH FPGA HARDWARE IMPLEMENTATIONS ON THE WM-811K WAFER DEFECT DATASET**
+**COMPARISON WITH FPGA HARDWARE IMPLEMENTATIONS ON WAFER DEFECT MAP DATASETS (WM-811K / MIXED WM-38)**
 
 <table>
   <thead>
@@ -96,7 +96,7 @@ Bảng dưới đây đối chiếu trực tiếp thiết kế **Modified ResNet
       <th align="center"><a href="https://www.researchgate.net/publication/416104960_SENTINEL_An_Adaptive_Entropy-Guided_Inference_with_Thermal-Aware_Routing_for_Heterogeneous_Edge_Platforms">[1a]</a></th>
       <th align="center"><a href="https://www.researchgate.net/publication/416104960_SENTINEL_An_Adaptive_Entropy-Guided_Inference_with_Thermal-Aware_Routing_for_Heterogeneous_Edge_Platforms">[1b]</a></th>
       <th align="center"><a href="https://www.researchgate.net/publication/416104960_SENTINEL_An_Adaptive_Entropy-Guided_Inference_with_Thermal-Aware_Routing_for_Heterogeneous_Edge_Platforms">[1c]</a></th>
-      <th align="center"><a href="https://www.researchgate.net/publication/381180214_An_FPGA-based_INT8_MobileNetV2_Accelerator_Integrated_with_a_RISC-V_SoC_for_Real-Time_Semiconductor_Wafer_Defect_Detection">[2]</a></th>
+      <th align="center"><a href="https://doi.org/10.3390/mi15101265">[2]</a></th>
       <th align="center"><a href="https://doi.org/10.3390/electronics14234664">[3]</a></th>
       <th align="center"><b>This work</b></th>
     </tr>
@@ -107,7 +107,7 @@ Bảng dưới đây đối chiếu trực tiếp thiết kế **Modified ResNet
       <td align="center">MobileNetV3</td>
       <td align="center">MobileNetV2</td>
       <td align="center">MobileNetV3+V2</td>
-      <td align="center">MobileNetV2</td>
+      <td align="center">LDF-BNN-S</td>
       <td align="center">Pruned 2-D CNN</td>
       <td align="center"><b>Modified ResNet-18</b></td>
     </tr>
@@ -116,7 +116,7 @@ Bảng dưới đây đối chiếu trực tiếp thiết kế **Modified ResNet
       <td align="center">WM-811K</td>
       <td align="center">WM-811K</td>
       <td align="center">WM-811K</td>
-      <td align="center">WM-811K</td>
+      <td align="center">Mixed WM-38</td>
       <td align="center">Wafer Map</td>
       <td align="center"><b>WM-811K</b></td>
     </tr>
@@ -125,7 +125,7 @@ Bảng dưới đây đối chiếu trực tiếp thiết kế **Modified ResNet
       <td align="center">Zynq-7020</td>
       <td align="center">Zynq-7020</td>
       <td align="center">Zynq-7020</td>
-      <td align="center">Zynq-7020</td>
+      <td align="center">ZCU102</td>
       <td align="center">VX690T</td>
       <td align="center"><b>Zynq-7020</b></td>
     </tr>
@@ -134,7 +134,7 @@ Bảng dưới đây đối chiếu trực tiếp thiết kế **Modified ResNet
       <td align="center">250</td>
       <td align="center">250</td>
       <td align="center">250</td>
-      <td align="center">100</td>
+      <td align="center">200</td>
       <td align="center">150</td>
       <td align="center"><b>100</b></td>
     </tr>
@@ -143,7 +143,7 @@ Bảng dưới đây đối chiếu trực tiếp thiết kế **Modified ResNet
       <td align="center">0.23</td>
       <td align="center">0.30</td>
       <td align="center">0.53</td>
-      <td align="center">0.13</td>
+      <td align="center">0.19 (Eq.)</td>
       <td align="center">1.09</td>
       <td align="center"><b>4.43</b></td>
     </tr>
@@ -152,7 +152,7 @@ Bảng dưới đây đối chiếu trực tiếp thiết kế **Modified ResNet
       <td align="center">1.56M</td>
       <td align="center">2.24M</td>
       <td align="center">3.80M</td>
-      <td align="center">2.24M</td>
+      <td align="center">11.40 MB</td>
       <td align="center">3.14M</td>
       <td align="center"><b>11.17M</b></td>
     </tr>
@@ -161,35 +161,26 @@ Bảng dưới đây đối chiếu trực tiếp thiết kế **Modified ResNet
       <td align="center">8-bit Fixed</td>
       <td align="center">8-bit Fixed</td>
       <td align="center">8-bit Fixed</td>
-      <td align="center">8-bit Fixed</td>
+      <td align="center">1-bit Fixed</td>
       <td align="center">8-bit Fixed</td>
       <td align="center"><b>8-bit Fixed</b></td>
     </tr>
     <tr>
-      <td rowspan="4" align="center"><b>Area</b></td>
+      <td rowspan="3" align="center"><b>Area</b></td>
       <td align="center"><b>LUT</b></td>
       <td align="center">10,474</td>
       <td align="center">14,074</td>
       <td align="center">32,730</td>
-      <td align="center">1–128 PE*</td>
+      <td align="center">174,000</td>
       <td align="center">278,926</td>
       <td align="center"><b>36,069</b></td>
-    </tr>
-    <tr>
-      <td align="center"><b>FF</b></td>
-      <td align="center">15,098</td>
-      <td align="center">19,216</td>
-      <td align="center">45,752</td>
-      <td align="center">1–128 PE*</td>
-      <td align="center">278,926</td>
-      <td align="center"><b>24,914</b></td>
     </tr>
     <tr>
       <td align="center"><b>BRAM</b></td>
       <td align="center">28</td>
       <td align="center">37</td>
       <td align="center">92</td>
-      <td align="center">On-Chip EBR*</td>
+      <td align="center">447</td>
       <td align="center">941.5</td>
       <td align="center"><b>43.5</b></td>
     </tr>
@@ -198,7 +189,7 @@ Bảng dưới đây đối chiếu trực tiếp thiết kế **Modified ResNet
       <td align="center">54</td>
       <td align="center">82</td>
       <td align="center">160</td>
-      <td align="center">1–128 PE*</td>
+      <td align="center">527</td>
       <td align="center">2,160</td>
       <td align="center"><b>34</b></td>
     </tr>
@@ -207,7 +198,7 @@ Bảng dưới đây đối chiếu trực tiếp thiết kế **Modified ResNet
       <td align="center">11.63</td>
       <td align="center">15.17</td>
       <td align="center">26.80</td>
-      <td align="center">&lt; 2.00</td>
+      <td align="center">13.70</td>
       <td align="center">16.20</td>
       <td align="center"><b>96.81</b></td>
     </tr>
@@ -216,7 +207,7 @@ Bảng dưới đây đối chiếu trực tiếp thiết kế **Modified ResNet
       <td align="center">19.78</td>
       <td align="center">19.78</td>
       <td align="center">19.78</td>
-      <td align="center">67.58</td>
+      <td align="center">1,826.00</td>
       <td align="center">67.58</td>
       <td align="center"><b>45.80</b></td>
     </tr>
@@ -225,7 +216,7 @@ Bảng dưới đây đối chiếu trực tiếp thiết kế **Modified ResNet
       <td align="center">0.366</td>
       <td align="center">0.241</td>
       <td align="center">0.124</td>
-      <td align="center">0.528*</td>
+      <td align="center">3.465</td>
       <td align="center">0.031</td>
       <td align="center"><b>1.347</b></td>
     </tr>
@@ -234,7 +225,7 @@ Bảng dưới đây đối chiếu trực tiếp thiết kế **Modified ResNet
       <td align="center">1.888</td>
       <td align="center">1.405</td>
       <td align="center">0.604</td>
-      <td align="center">10.7/mm²*</td>
+      <td align="center">10.494</td>
       <td align="center">0.242</td>
       <td align="center"><b>1.270</b></td>
     </tr>
@@ -245,8 +236,8 @@ Bảng dưới đây đối chiếu trực tiếp thiết kế **Modified ResNet
 
 > **Ghi chú kỹ thuật bảng đối chiếu:**
 > - `[1a]`, `[1b]`, và `[1c]` là báo cáo tài nguyên chi tiết từ *Table I* của kiến trúc **SENTINEL** (lõi `MobileNetV3 Engine`, lõi `MobileNetV2 Engine`, và toàn hệ thống phân cấp `Full SENTINEL System`) cùng triển khai trên chip **Xilinx Zynq-7020 (`XC7Z020`)** cho tập **WM-811K**; thời gian suy luận toàn hệ thống `[1c]` là `26.80 ms` (`37.3 FPS`), thời gian từng nhánh `[1a]/[1b]` được nội suy theo tỷ lệ khối lượng GOP tại cùng thông lượng hệ thống `19.78 GOPS`.
-> - `[2]` báo cáo cấu hình mở rộng từ `1` đến `128 PE` trên **Zynq-7020** (`67.58 GOPS`, `< 2.00 ms`, mật độ diện tích `10.7 GOPS/mm²`); bản truy cập mở trên ResearchGate chưa công khai chi tiết từng con số LUT/BRAM tuyệt đối của từng cấu hình PE nên ký hiệu `*` theo đúng cấu hình cực đại `128-PE` của bài báo.
-> - **This work**: Số liệu diện tích (`36,069 LUT`, `24,914 FF`, `43.5 BRAM`, `34 DSP48E1`) là kết quả tổng hợp thực tế bằng **Xilinx Vivado 2022.2** cho `resnet18_top` (`ROWS=16, COLS=16`, `UB_DEPTH=4096`, `WB_DEPTH=4096`) trên chip **`xc7z020clg400-1`** ở tần số `100 MHz`.
+> - `[2]` (**LDF-BNN-S**, *Micromachines* 2024, Open Access `PMC11509701`) triển khai mạng nhị phân **1-bit BNN** trên FPGA cao cấp **Xilinx ZCU102 (`XCZU9EG`)** tại `200 MHz` (`174 kLUT`, `447 BRAM`, `527 DSP`, độ trễ `13.70 ms` trong *Table 7*, thông lượng `1,826 GOPS` trong *Table 8*) và đánh giá phân loại khuyết tật Wafer trên tập **Mixed WM-38** (bộ chuẩn mở rộng đa khuyết tật từ WM-811K, đạt độ chính xác `98.70%` trong *Table 6*). Giá trị `0.19 (Eq.)` là khối lượng phép tính tương đương `187.13 M OPs = BOPs/64 + QOPs/8 + FLOPs` và kích thước tham số `11.40 MB` trích trực tiếp từ *Table 6*.
+> - **This work**: Số liệu diện tích (`36,069 LUT`, `24,914 FF`, `43.5 BRAM`, `34 DSP48E1`) là kết quả tổng hợp thực tế bằng **Xilinx Vivado 2022.2** cho `resnet18_top` (`ROWS=16, COLS=16`, `UB_DEPTH=4096`, `WB_DEPTH=4096`) trên chip **`xc7z020clg400-1`** ở tần số `100 MHz`. Trong nhóm các bộ tăng tốc **INT8 (8-bit Fixed-Point)**, thiết kế của chúng tôi đạt **hiệu suất DSP cao nhất (`1.347 GOPS/DSP`)** — vượt trội `3.7×–10.9×` so với `[1a–1c]` trên cùng chip Zynq-7020 và `43.5×` so với `[3]` trên Virtex-7 VX690T.
 
 ### Chi tiết Kết quả Mô phỏng RTL Thực tế trên 9 Lớp Khuyết tật Wafer (`tb_stem_conv1_all_wafers.v` @ 100 MHz):
 
@@ -264,7 +255,7 @@ Bảng dưới đây đối chiếu trực tiếp thiết kế **Modified ResNet
 ### Danh mục Tài liệu Tham khảo FPGA trên Tập dữ liệu Wafer / WM-811K (Open Access):
 
 1. **[1a, 1b, 1c] R. Patel, N. Prajapat, and K. P. Upla**, *"SENTINEL: An Adaptive Entropy-Guided Inference with Thermal-Aware Routing for Heterogeneous Edge Platforms,"* **VLSID** (Evaluated on Xilinx Zynq-7020 FPGA for WM-811K). [Open Access on ResearchGate](https://www.researchgate.net/publication/416104960_SENTINEL_An_Adaptive_Entropy-Guided_Inference_with_Thermal-Aware_Routing_for_Heterogeneous_Edge_Platforms)
-2. **[2] R. Patel, P. Tyagi, S. Mittal, and R. Singhal**, *"An FPGA-based INT8 MobileNetV2 Accelerator Integrated with a RISC-V SoC for Real-Time Semiconductor Wafer Defect Detection,"* in **Proc. IEEE Computer Society Annual Symposium on VLSI (ISVLSI)**, 2026 (Evaluated on Xilinx Zynq-7020 for WM-811K). [Open Access on ResearchGate](https://www.researchgate.net/publication/381180214_An_FPGA-based_INT8_MobileNetV2_Accelerator_Integrated_with_a_RISC-V_SoC_for_Real-Time_Semiconductor_Wafer_Defect_Detection)
+2. **[2] R. Wan, R. Cen, D. Zhang, and D. Wang**, *"LDF-BNN: A Real-Time and High-Accuracy Binary Neural Network Accelerator Based on the Improved BNext,"* **Micromachines** (MDPI), vol. 15, no. 10, art. 1265, Oct. 2024 (Evaluated on Xilinx ZCU102 FPGA & Mixed WM-38 Wafer Defect Dataset). [Open Access DOI: 10.3390/mi15101265](https://doi.org/10.3390/mi15101265) | [PubMed Central (PMC11509701)](https://pmc.ncbi.nlm.nih.gov/articles/PMC11509701/)
 3. **[3] Z. Wang, G. Chen, W. Sun, X. Wu, L. Zheng, Y. Zhang, and Q. Liu**, *"An Efficient Detection Method for Wafer-Test-Induced Defects,"* **Electronics** (MDPI), vol. 14, no. 23, art. 4664, Nov. 2025 (FPGA Wafer Defect Accelerator). [Open Access DOI: 10.3390/electronics14234664](https://doi.org/10.3390/electronics14234664)
 
 ---
