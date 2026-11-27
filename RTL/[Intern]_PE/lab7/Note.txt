@@ -1,0 +1,5 @@
+LAB 7: Thiết kế Hệ thống Bộ nhớ Nội (BRAM, Unified Buffer Ping-Pong, Weight Buffer)
+- bram_sdp.v: Simple Dual-Port BRAM cứng tuân thủ đầy đủ quy tắc suy luận Vivado BRAM (ram_style = "block", synchronous read 1 cycle, không reset mảng).
+- unified_buffer.v: Ping-Pong Buffer 2 Bank (Bank 0 / Bank 1) hỗ trợ Loopback Feature Map không bị xung đột đọc/ghi.
+- weight_buffer.v: BRAM trọng số hỗ trợ nạp $readmemh.
+- tb_memory.v: Kiểm chứng cơ chế Ping-Pong và $readmemh weights_test.hex.

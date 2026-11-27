@@ -1,0 +1,4 @@
+LAB 8: Thiết kế Bộ Điều khiển Trung tâm (Global FSM Controller & Matrix Tiling)
+- controller_fsm.v: Máy trạng thái FSM điều khiển 6 trạng thái IDLE, COMPUTE, FLUSH, DRAIN, NEXT_TILE, DONE. Tự động tính toán bù trễ T_flush = ROWS + COLS, đồng bộ xả kết quả và ghi ngược tự động wr_en_c.
+- resnet_core_top.v: Module Top tích hợp toàn bộ hệ thống khép kín gồm unified_buffer + weight_buffer -> skew_buffer (A & B) -> pea -> post_proc_array -> unified_buffer, điều khiển bởi controller_fsm.
+- tb_resnet_core.v: Kiểm chứng đa Tile A(8x4) x B(4x8) = C(8x8) với 4 Tiles và đối chiếu chuẩn Golden Reference.

@@ -39,5 +39,7 @@ transcript
 *.log
 .log
 modelsim.ini
+*.vvp
+
 
 

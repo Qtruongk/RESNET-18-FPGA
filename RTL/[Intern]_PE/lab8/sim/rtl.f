@@ -1,0 +1,10 @@
+../rtl/pe.v
+../rtl/pea.v
+../rtl/skew_buffer.v
+../rtl/bram_sdp.v
+../rtl/unified_buffer.v
+../rtl/weight_buffer.v
+../rtl/post_proc_lane.v
+../rtl/post_proc_array.v
+../rtl/controller_fsm.v
+../rtl/resnet_core_top.v

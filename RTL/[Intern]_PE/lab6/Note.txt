@@ -1,0 +1,4 @@
+LAB 6: Thiết kế Khối Hậu xử lý Vector (Post-Processing Unit)
+- post_proc_lane: Xử lý 3-stage pipeline (Bias Add -> 32x16 Mul -> Shift, Saturation Clip [-128, 127], Residual Add, ReLU).
+- post_proc_array: Gom COLS làn chạy song song.
+- tb_post_proc: Kiểm chứng 4 corner cases và độ trễ 3 chu kỳ.
