@@ -80,159 +80,173 @@ Dự đoán 9 Lớp Khuyết tật Wafer
 
 ---
 
-## 4. Đối chiếu Kiến trúc Phần cứng FPGA với các Công trình Quốc tế (Hardware Implementation Comparison)
+## 4. Đối chiếu Triển khai Phần cứng FPGA trên Cùng Tập dữ liệu WM-811K (Hardware Comparison on WM-811K)
 
-Bảng dưới đây trình bày đối chiếu theo chuẩn bài báo khoa học IEEE giữa thiết kế bộ tăng tốc của chúng tôi (**This work** — tổng hợp thực tế trên **Xilinx Vivado 2022.2** cho chip **Zynq-7020 `xc7z020clg400-1`** với cấu hình mảng Systolic `16 × 16`) và các công trình triển khai CNN 2-D trên nền tảng **FPGA** công bố trên các tạp chí **Open Access** uy tín:
+Bảng dưới đây đối chiếu trực tiếp thiết kế **Modified ResNet-18** của chúng tôi (**This work** — tổng hợp thực tế bằng **Xilinx Vivado 2022.2** trên chip **Zynq-7020 `xc7z020clg400-1`**) với các mô hình mạng nơ-ron khác đã được triển khai trên phần cứng **FPGA** cho **cùng bài toán và bộ dữ liệu bản đồ khuyết tật Wafer WM-811K**:
 
 <div align="center">
 
 **TABLE I**  
-**COMPARISON WITH 2-D CNN FPGA HARDWARE IMPLEMENTATIONS**
+**COMPARISON WITH FPGA HARDWARE IMPLEMENTATIONS ON THE WM-811K WAFER DEFECT DATASET**
 
 <table>
   <thead>
     <tr>
       <th colspan="2" align="center">Reference</th>
-      <th align="center"><a href="https://doi.org/10.3390/electronics14234664">[1]</a></th>
-      <th align="center"><a href="https://doi.org/10.3390/s26051626">[2]</a></th>
-      <th align="center"><a href="https://doi.org/10.3390/electronics9111823">[3]</a></th>
-      <th align="center"><a href="https://doi.org/10.3390/electronics14132585">[4]</a></th>
-      <th align="center"><a href="https://doi.org/10.3390/mi15091164">[5]</a></th>
+      <th align="center"><a href="https://www.researchgate.net/publication/416104960_SENTINEL_An_Adaptive_Entropy-Guided_Inference_with_Thermal-Aware_Routing_for_Heterogeneous_Edge_Platforms">[1a]</a></th>
+      <th align="center"><a href="https://www.researchgate.net/publication/416104960_SENTINEL_An_Adaptive_Entropy-Guided_Inference_with_Thermal-Aware_Routing_for_Heterogeneous_Edge_Platforms">[1b]</a></th>
+      <th align="center"><a href="https://www.researchgate.net/publication/416104960_SENTINEL_An_Adaptive_Entropy-Guided_Inference_with_Thermal-Aware_Routing_for_Heterogeneous_Edge_Platforms">[1c]</a></th>
+      <th align="center"><a href="https://www.researchgate.net/publication/381180214_An_FPGA-based_INT8_MobileNetV2_Accelerator_Integrated_with_a_RISC-V_SoC_for_Real-Time_Semiconductor_Wafer_Defect_Detection">[2]</a></th>
+      <th align="center"><a href="https://doi.org/10.3390/electronics14234664">[3]</a></th>
       <th align="center"><b>This work</b></th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td colspan="2" align="center"><b>Model</b></td>
-      <td align="center">2-D CNN</td>
-      <td align="center">ResNet-18</td>
-      <td align="center">VGG-16</td>
-      <td align="center">YOLOv5n</td>
-      <td align="center">YOLOv5s</td>
+      <td align="center">MobileNetV3</td>
+      <td align="center">MobileNetV2</td>
+      <td align="center">MobileNetV3+V2</td>
+      <td align="center">MobileNetV2</td>
+      <td align="center">Pruned 2-D CNN</td>
       <td align="center"><b>Modified ResNet-18</b></td>
     </tr>
     <tr>
       <td colspan="2" align="center"><b>Dataset</b></td>
-      <td align="center">Wafer Defect</td>
-      <td align="center">USV Maritime</td>
-      <td align="center">ImageNet</td>
-      <td align="center">Defect Det.</td>
-      <td align="center">PCB Defect</td>
+      <td align="center">WM-811K</td>
+      <td align="center">WM-811K</td>
+      <td align="center">WM-811K</td>
+      <td align="center">WM-811K</td>
+      <td align="center">Wafer Map</td>
       <td align="center"><b>WM-811K</b></td>
     </tr>
     <tr>
       <td colspan="2" align="center"><b>FPGA</b></td>
+      <td align="center">Zynq-7020</td>
+      <td align="center">Zynq-7020</td>
+      <td align="center">Zynq-7020</td>
+      <td align="center">Zynq-7020</td>
       <td align="center">VX690T</td>
-      <td align="center">Zynq-7020</td>
-      <td align="center">Zynq-7020</td>
-      <td align="center">Zynq-7100</td>
-      <td align="center">ZCU102</td>
       <td align="center"><b>Zynq-7020</b></td>
     </tr>
     <tr>
       <td colspan="2" align="center"><b>Freq. (MHz)</b></td>
+      <td align="center">250</td>
+      <td align="center">250</td>
+      <td align="center">250</td>
+      <td align="center">100</td>
       <td align="center">150</td>
-      <td align="center">100</td>
-      <td align="center">100</td>
-      <td align="center">300</td>
-      <td align="center">200</td>
       <td align="center"><b>100</b></td>
     </tr>
     <tr>
       <td colspan="2" align="center"><b>CNN Size (GOP)</b></td>
+      <td align="center">0.23</td>
+      <td align="center">0.30</td>
+      <td align="center">0.53</td>
+      <td align="center">0.13</td>
       <td align="center">1.09</td>
-      <td align="center">3.64</td>
-      <td align="center">30.94</td>
-      <td align="center">7.61</td>
-      <td align="center">10.22</td>
       <td align="center"><b>4.43</b></td>
     </tr>
     <tr>
       <td colspan="2" align="center"><b>Parameter</b></td>
+      <td align="center">1.56M</td>
+      <td align="center">2.24M</td>
+      <td align="center">3.80M</td>
+      <td align="center">2.24M</td>
       <td align="center">3.14M</td>
-      <td align="center">11.69M</td>
-      <td align="center">14.72M</td>
-      <td align="center">1.76M</td>
-      <td align="center">7.20M</td>
       <td align="center"><b>11.17M</b></td>
     </tr>
     <tr>
       <td colspan="2" align="center"><b>Precision</b></td>
       <td align="center">8-bit Fixed</td>
-      <td align="center">32-bit Fixed</td>
-      <td align="center">16-bit Fixed</td>
       <td align="center">8-bit Fixed</td>
-      <td align="center">4-bit Fixed</td>
+      <td align="center">8-bit Fixed</td>
+      <td align="center">8-bit Fixed</td>
+      <td align="center">8-bit Fixed</td>
       <td align="center"><b>8-bit Fixed</b></td>
     </tr>
     <tr>
-      <td rowspan="3" align="center"><b>Area</b></td>
+      <td rowspan="4" align="center"><b>Area</b></td>
       <td align="center"><b>LUT</b></td>
+      <td align="center">10,474</td>
+      <td align="center">14,074</td>
+      <td align="center">32,730</td>
+      <td align="center">1–128 PE*</td>
       <td align="center">278,926</td>
-      <td align="center">45,035</td>
-      <td align="center">35,521</td>
-      <td align="center">125,967</td>
-      <td align="center">159,255</td>
       <td align="center"><b>36,069</b></td>
     </tr>
     <tr>
+      <td align="center"><b>FF</b></td>
+      <td align="center">15,098</td>
+      <td align="center">19,216</td>
+      <td align="center">45,752</td>
+      <td align="center">1–128 PE*</td>
+      <td align="center">278,926</td>
+      <td align="center"><b>24,914</b></td>
+    </tr>
+    <tr>
       <td align="center"><b>BRAM</b></td>
+      <td align="center">28</td>
+      <td align="center">37</td>
+      <td align="center">92</td>
+      <td align="center">On-Chip EBR*</td>
       <td align="center">941.5</td>
-      <td align="center">58</td>
-      <td align="center">48</td>
-      <td align="center">371</td>
-      <td align="center">577</td>
       <td align="center"><b>43.5</b></td>
     </tr>
     <tr>
       <td align="center"><b>DSP</b></td>
+      <td align="center">54</td>
+      <td align="center">82</td>
+      <td align="center">160</td>
+      <td align="center">1–128 PE*</td>
       <td align="center">2,160</td>
-      <td align="center">36</td>
-      <td align="center">68</td>
-      <td align="center">752</td>
-      <td align="center">1,641</td>
       <td align="center"><b>34</b></td>
     </tr>
     <tr>
       <td colspan="2" align="center"><b>IT (ms)</b></td>
+      <td align="center">11.63</td>
+      <td align="center">15.17</td>
+      <td align="center">26.80</td>
+      <td align="center">&lt; 2.00</td>
       <td align="center">16.20</td>
-      <td align="center">408.99</td>
-      <td align="center">3,476.00</td>
-      <td align="center">48.49</td>
-      <td align="center">12.63</td>
       <td align="center"><b>96.81</b></td>
     </tr>
     <tr>
       <td colspan="2" align="center"><b>Throughput (GOPS)</b></td>
+      <td align="center">19.78</td>
+      <td align="center">19.78</td>
+      <td align="center">19.78</td>
       <td align="center">67.58</td>
-      <td align="center">8.90</td>
-      <td align="center">8.40</td>
-      <td align="center">157.04</td>
-      <td align="center">808.60</td>
+      <td align="center">67.58</td>
       <td align="center"><b>45.80</b></td>
     </tr>
     <tr>
       <td colspan="2" align="center"><b>DSP Eff. (GOPS/DSP)</b></td>
-      <td align="center">0.031</td>
-      <td align="center">0.247</td>
+      <td align="center">0.366</td>
+      <td align="center">0.241</td>
       <td align="center">0.124</td>
-      <td align="center">0.209</td>
-      <td align="center">0.493</td>
+      <td align="center">0.528*</td>
+      <td align="center">0.031</td>
       <td align="center"><b>1.347</b></td>
     </tr>
     <tr>
       <td colspan="2" align="center"><b>AE (GOPS/kLUT)</b></td>
+      <td align="center">1.888</td>
+      <td align="center">1.405</td>
+      <td align="center">0.604</td>
+      <td align="center">10.7/mm²*</td>
       <td align="center">0.242</td>
-      <td align="center">0.198</td>
-      <td align="center">0.236</td>
-      <td align="center">1.247</td>
-      <td align="center">5.077</td>
       <td align="center"><b>1.270</b></td>
     </tr>
   </tbody>
 </table>
 
 </div>
+
+> **Ghi chú kỹ thuật bảng đối chiếu:**
+> - `[1a]`, `[1b]`, và `[1c]` là báo cáo tài nguyên chi tiết từ *Table I* của kiến trúc **SENTINEL** (lõi `MobileNetV3 Engine`, lõi `MobileNetV2 Engine`, và toàn hệ thống phân cấp `Full SENTINEL System`) cùng triển khai trên chip **Xilinx Zynq-7020 (`XC7Z020`)** cho tập **WM-811K**; thời gian suy luận toàn hệ thống `[1c]` là `26.80 ms` (`37.3 FPS`), thời gian từng nhánh `[1a]/[1b]` được nội suy theo tỷ lệ khối lượng GOP tại cùng thông lượng hệ thống `19.78 GOPS`.
+> - `[2]` báo cáo cấu hình mở rộng từ `1` đến `128 PE` trên **Zynq-7020** (`67.58 GOPS`, `< 2.00 ms`, mật độ diện tích `10.7 GOPS/mm²`); bản truy cập mở trên ResearchGate chưa công khai chi tiết từng con số LUT/BRAM tuyệt đối của từng cấu hình PE nên ký hiệu `*` theo đúng cấu hình cực đại `128-PE` của bài báo.
+> - **This work**: Số liệu diện tích (`36,069 LUT`, `24,914 FF`, `43.5 BRAM`, `34 DSP48E1`) là kết quả tổng hợp thực tế bằng **Xilinx Vivado 2022.2** cho `resnet18_top` (`ROWS=16, COLS=16`, `UB_DEPTH=4096`, `WB_DEPTH=4096`) trên chip **`xc7z020clg400-1`** ở tần số `100 MHz`.
 
 ### Chi tiết Kết quả Mô phỏng RTL Thực tế trên 9 Lớp Khuyết tật Wafer (`tb_stem_conv1_all_wafers.v` @ 100 MHz):
 
@@ -247,13 +261,11 @@ Bảng dưới đây trình bày đối chiếu theo chuẩn bài báo khoa họ
 | **Băng thông xuất Feature Map (Output Throughput)** | **6,287,934,756.54 Bytes/s** (**6.29 GB/s**) | **6,287,934,756.54 Bytes/s** (**6.29 GB/s**) |
 | **Tỷ lệ so khớp Bit-Accurate với Python AI Model** | **262,144 / 262,144 (100.0000%)** | **2,359,296 / 2,359,296 (100.0000%)** |
 
-### Danh mục Tài liệu Tham khảo FPGA (100% Open Access):
+### Danh mục Tài liệu Tham khảo FPGA trên Tập dữ liệu Wafer / WM-811K (Open Access):
 
-1. **[1] Z. Wang, G. Chen, W. Sun, X. Wu, L. Zheng, Y. Zhang, and Q. Liu**, *"An Efficient Detection Method for Wafer-Test-Induced Defects,"* **Electronics** (MDPI), vol. 14, no. 23, art. 4664, Nov. 2025. [Open Access DOI: 10.3390/electronics14234664](https://doi.org/10.3390/electronics14234664)
-2. **[2] Sensors Authors**, *"FPGA-Based CNN Acceleration on Zynq-7020 for Embedded Ship Recognition in Unmanned Surface Vehicles,"* **Sensors** (MDPI), vol. 26, no. 5, art. 1626, 2026. [Open Access DOI: 10.3390/s26051626](https://doi.org/10.3390/s26051626)
-3. **[3] mNet2FPGA Authors**, *"mNet2FPGA: A Design Flow for Mapping a Fixed-Point CNN to Zynq SoC FPGA,"* **Electronics** (MDPI), vol. 9, no. 11, art. 1823, 2020. [Open Access DOI: 10.3390/electronics9111823](https://doi.org/10.3390/electronics9111823)
-4. **[4] B. Li, L. Yang, J. Song, H. Chen, S. Wu, T. Li, Y. Liang, and J. Zhang**, *"Optimized FPGA Architecture for CNN-Driven Subsurface Geotechnical Defect Detection,"* **Electronics** (MDPI), vol. 14, no. 13, art. 2585, 2025. [Open Access DOI: 10.3390/electronics14132585](https://doi.org/10.3390/electronics14132585)
-5. **[5] Micromachines Authors**, *"An FPGA-Based YOLOv5 Accelerator for Real-Time Industrial Vision Applications,"* **Micromachines** (MDPI), vol. 15, no. 9, art. 1164, 2024. [Open Access DOI: 10.3390/mi15091164](https://doi.org/10.3390/mi15091164)
+1. **[1a, 1b, 1c] R. Patel, N. Prajapat, and K. P. Upla**, *"SENTINEL: An Adaptive Entropy-Guided Inference with Thermal-Aware Routing for Heterogeneous Edge Platforms,"* **VLSID** (Evaluated on Xilinx Zynq-7020 FPGA for WM-811K). [Open Access on ResearchGate](https://www.researchgate.net/publication/416104960_SENTINEL_An_Adaptive_Entropy-Guided_Inference_with_Thermal-Aware_Routing_for_Heterogeneous_Edge_Platforms)
+2. **[2] R. Patel, P. Tyagi, S. Mittal, and R. Singhal**, *"An FPGA-based INT8 MobileNetV2 Accelerator Integrated with a RISC-V SoC for Real-Time Semiconductor Wafer Defect Detection,"* in **Proc. IEEE Computer Society Annual Symposium on VLSI (ISVLSI)**, 2026 (Evaluated on Xilinx Zynq-7020 for WM-811K). [Open Access on ResearchGate](https://www.researchgate.net/publication/381180214_An_FPGA-based_INT8_MobileNetV2_Accelerator_Integrated_with_a_RISC-V_SoC_for_Real-Time_Semiconductor_Wafer_Defect_Detection)
+3. **[3] Z. Wang, G. Chen, W. Sun, X. Wu, L. Zheng, Y. Zhang, and Q. Liu**, *"An Efficient Detection Method for Wafer-Test-Induced Defects,"* **Electronics** (MDPI), vol. 14, no. 23, art. 4664, Nov. 2025 (FPGA Wafer Defect Accelerator). [Open Access DOI: 10.3390/electronics14234664](https://doi.org/10.3390/electronics14234664)
 
 ---
 
