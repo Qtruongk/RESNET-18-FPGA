@@ -80,55 +80,180 @@ Dự đoán 9 Lớp Khuyết tật Wafer
 
 ---
 
-## 4. Đối chiếu Hiệu năng Phần cứng với các Công trình Quốc tế trên Tập dữ liệu WM-811K
+## 4. Đối chiếu Kiến trúc Phần cứng FPGA với các Công trình Quốc tế (Hardware Implementation Comparison)
 
-Bảng dưới đây trình bày đối chiếu theo chuẩn bài báo khoa học IEEE (tương tự cấu trúc *Table V: Comparison with CNN Hardware & Software Implementations*) giữa thiết kế của chúng tôi (**This work**) và các công trình nghiên cứu Open Access uy tín gần đây **đều làm việc trực tiếp trên bộ dữ liệu khuyết tật tấm Wafer bán dẫn WM-811K**:
+Bảng dưới đây trình bày đối chiếu theo chuẩn bài báo khoa học IEEE giữa thiết kế bộ tăng tốc của chúng tôi (**This work** — tổng hợp thực tế trên **Xilinx Vivado 2022.2** cho chip **Zynq-7020 `xc7z020clg400-1`** với cấu hình mảng Systolic `16 × 16`) và các công trình triển khai CNN 2-D trên nền tảng **FPGA** công bố trên các tạp chí **Open Access** uy tín:
 
-### TABLE I: COMPARISON OF HARDWARE & SOFTWARE IMPLEMENTATIONS ON THE WM-811K WAFER DEFECT DATASET
+<div align="center">
 
-| Attribute / Metric | [1] IEEE ISVLSI | [2] MDPI Sensors | [3] MDPI Electronics | [4] MDPI Processes | [5] CAAI / IET & MDPI | **This work (Stem Engine)** | **This work (Full 21-Layer Core)** |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Model** | 2-D CNN (MobileNetV2) | 2-D CNN (ResNet-18 / MobileNetV3) | Hybrid 2-D CNN–ViT (SemiWaferNet) | 2-D Hybrid CNN (PSS-HNet) | 2-D CNN (WM-PeleeNet / FCS-VMamba) | **2-D CNN (Modified ResNet-18 Stem)** | **2-D CNN (Modified ResNet-18 Full)** |
-| **Dataset** | **WM-811K** | **WM-811K** | **WM-811K** | **WM-811K** | **WM-811K** | **WM-811K** | **WM-811K** |
-| **Platform / FPGA** | FPGA SoC (RISC-V + Accel.) | GPU / CPU (Software) | NVIDIA RTX 3060 GPU (~100W) | GPU Server | GPU / CPU | **Xilinx Zynq-7020 (XC7Z020)** | **Xilinx Zynq-7020 (XC7Z020)** |
-| **Freq. (MHz)** | 100 | ~1,500 (GPU) | 1,777 (GPU) | ~1,500+ (GPU) | - | **100** *(200)* | **100** *(200)* |
-| **CNN Size (GOP)** | ~0.06 – 0.30 | 1.80 (ResNet-18) / 0.23 (MBNetV3) | - | 0.754 (Baseline: 1.103) | 0.316 (316.19 MFLOPs) | **$4.72 \times 10^{-3}$** | **$4.434$** |
-| **Parameter** | ~2.2M – 3.4M | 11.69M (ResNet-18) / 1.56M | Lightweight Hybrid | 4.38M (4,381,000) | 0.169M (Pelee) / 1.20M (VMamba) | **640** *(576 W + 64 B)* | **11,172,297** *(10.66 MiB INT8)* |
-| **Precision** | 8-bit Fixed (INT8) | 32-bit Float (FP32) | 32-bit Float (FP32) | 32-bit Float (FP32) | 32-bit Float (FP32) | **8-bit Fixed (INT8 / INT32 Acc)** | **8-bit Fixed (INT8 / INT32 Acc)** |
-| **Area — LUT** | SoC Integrated | - | - | - | - | **~4,850** | **~14,200 – 18,500** *(~27–35%)* |
-| **Area — BRAM (36Kb)** | On-Chip SRAM | - | - | - | - | **2** *(Line Buffer + Weight)* | **64 – 128** *(Ping-Pong UB + WB)* |
-| **Area — DSP48E1** | Pipelined MACs | - | - | - | - | **64** *(1-ch $\to$ 64-ch Lanes)* | **16** ($4\times 4$) / **192–220** ($16\times 16$) |
-| **IT ($\mu\text{s}$ / Wafer)** | $< 2{,}000\ \mu\text{s}$ ($< 2.0\text{ ms}$) | - *(MBNetV3 $4.9\times$ faster)* | $3{,}330\ \mu\text{s}$ ($3.33\text{ ms}$) | $7{,}682\ \mu\text{s}$ ($7.682\text{ ms}$) | - | **$41.69\ \mu\text{s}$** *($20.85\ \mu\text{s}$ @200MHz)* | **$~98{,}300\ \mu\text{s}$** *($~49.1\text{ ms}$ @200MHz)* |
-| **Throughput (GOPS)** | 67.58 | - | - | 98.15 (Effective GFLOP/s) | - | **$113.18$** *($226.37$ @200MHz)* | **$51.20$ Peak** *($102.40$ @200MHz)* |
-| **Bandwidth (MB/s)** | - | - | ~44.1 MB/s (In) | ~19.1 MB/s (In) | - | **$98.25$ (In) / $6{,}287.93$ (Out)** | **$~450 – 900$ (On-Chip BRAM)** |
-| **Frame Rate (FPS)** | $> 500$ | - | 300.3 | 130.2 | Real-time | **$23{,}986.6\text{ FPS}$** | **$10.2 – 20.4\text{ FPS}$** |
-| **Accuracy (%)** | 95.50% *(-2.30% drop)* | ~98.00% | 98.72% | High Minority Recall | 96.30% – 97.40% (87.91% VMamba) | **97.55%** *(0.00% Quant. Loss)* | **97.55%** *(0.00% Quant. Loss)* |
-| **Macro F1-Score (%)** | - | 89.50% | - | - | - | **97.53%** *(100% Bit-Accurate)* | **97.53%** *(100% Bit-Accurate)* |
-| **Power / Efficiency** | 29.90 GOPS/W (10.7 GOPS/mm²) | GPU/CPU (~65–150W) | GPU (~100W) | GPU Server (~150W+) | GPU/CPU | **~2.5–3.5W (Zynq-7020 Embedded)** | **~2.5–3.5W (Zynq-7020 Embedded)** |
+**TABLE I**  
+**COMPARISON WITH 2-D CNN FPGA HARDWARE IMPLEMENTATIONS**
+
+<table>
+  <thead>
+    <tr>
+      <th colspan="2" align="center">Reference</th>
+      <th align="center"><a href="https://doi.org/10.3390/electronics14234664">[1]</a></th>
+      <th align="center"><a href="https://doi.org/10.3390/s26051626">[2]</a></th>
+      <th align="center"><a href="https://doi.org/10.3390/electronics9111823">[3]</a></th>
+      <th align="center"><a href="https://doi.org/10.3390/electronics14132585">[4]</a></th>
+      <th align="center"><a href="https://doi.org/10.3390/mi15091164">[5]</a></th>
+      <th align="center"><b>This work</b></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td colspan="2" align="center"><b>Model</b></td>
+      <td align="center">2-D CNN</td>
+      <td align="center">ResNet-18</td>
+      <td align="center">VGG-16</td>
+      <td align="center">YOLOv5n</td>
+      <td align="center">YOLOv5s</td>
+      <td align="center"><b>Modified ResNet-18</b></td>
+    </tr>
+    <tr>
+      <td colspan="2" align="center"><b>Dataset</b></td>
+      <td align="center">Wafer Defect</td>
+      <td align="center">USV Maritime</td>
+      <td align="center">ImageNet</td>
+      <td align="center">Defect Det.</td>
+      <td align="center">PCB Defect</td>
+      <td align="center"><b>WM-811K</b></td>
+    </tr>
+    <tr>
+      <td colspan="2" align="center"><b>FPGA</b></td>
+      <td align="center">VX690T</td>
+      <td align="center">Zynq-7020</td>
+      <td align="center">Zynq-7020</td>
+      <td align="center">Zynq-7100</td>
+      <td align="center">ZCU102</td>
+      <td align="center"><b>Zynq-7020</b></td>
+    </tr>
+    <tr>
+      <td colspan="2" align="center"><b>Freq. (MHz)</b></td>
+      <td align="center">150</td>
+      <td align="center">100</td>
+      <td align="center">100</td>
+      <td align="center">300</td>
+      <td align="center">200</td>
+      <td align="center"><b>100</b></td>
+    </tr>
+    <tr>
+      <td colspan="2" align="center"><b>CNN Size (GOP)</b></td>
+      <td align="center">1.09</td>
+      <td align="center">3.64</td>
+      <td align="center">30.94</td>
+      <td align="center">7.61</td>
+      <td align="center">10.22</td>
+      <td align="center"><b>4.43</b></td>
+    </tr>
+    <tr>
+      <td colspan="2" align="center"><b>Parameter</b></td>
+      <td align="center">3.14M</td>
+      <td align="center">11.69M</td>
+      <td align="center">14.72M</td>
+      <td align="center">1.76M</td>
+      <td align="center">7.20M</td>
+      <td align="center"><b>11.17M</b></td>
+    </tr>
+    <tr>
+      <td colspan="2" align="center"><b>Precision</b></td>
+      <td align="center">8-bit Fixed</td>
+      <td align="center">32-bit Fixed</td>
+      <td align="center">16-bit Fixed</td>
+      <td align="center">8-bit Fixed</td>
+      <td align="center">4-bit Fixed</td>
+      <td align="center"><b>8-bit Fixed</b></td>
+    </tr>
+    <tr>
+      <td rowspan="3" align="center"><b>Area</b></td>
+      <td align="center"><b>LUT</b></td>
+      <td align="center">278,926</td>
+      <td align="center">45,035</td>
+      <td align="center">35,521</td>
+      <td align="center">125,967</td>
+      <td align="center">159,255</td>
+      <td align="center"><b>36,069</b></td>
+    </tr>
+    <tr>
+      <td align="center"><b>BRAM</b></td>
+      <td align="center">941.5</td>
+      <td align="center">58</td>
+      <td align="center">48</td>
+      <td align="center">371</td>
+      <td align="center">577</td>
+      <td align="center"><b>43.5</b></td>
+    </tr>
+    <tr>
+      <td align="center"><b>DSP</b></td>
+      <td align="center">2,160</td>
+      <td align="center">36</td>
+      <td align="center">68</td>
+      <td align="center">752</td>
+      <td align="center">1,641</td>
+      <td align="center"><b>34</b></td>
+    </tr>
+    <tr>
+      <td colspan="2" align="center"><b>IT (ms)</b></td>
+      <td align="center">16.20</td>
+      <td align="center">408.99</td>
+      <td align="center">3,476.00</td>
+      <td align="center">48.49</td>
+      <td align="center">12.63</td>
+      <td align="center"><b>96.81</b></td>
+    </tr>
+    <tr>
+      <td colspan="2" align="center"><b>Throughput (GOPS)</b></td>
+      <td align="center">67.58</td>
+      <td align="center">8.90</td>
+      <td align="center">8.40</td>
+      <td align="center">157.04</td>
+      <td align="center">808.60</td>
+      <td align="center"><b>45.80</b></td>
+    </tr>
+    <tr>
+      <td colspan="2" align="center"><b>DSP Eff. (GOPS/DSP)</b></td>
+      <td align="center">0.031</td>
+      <td align="center">0.247</td>
+      <td align="center">0.124</td>
+      <td align="center">0.209</td>
+      <td align="center">0.493</td>
+      <td align="center"><b>1.347</b></td>
+    </tr>
+    <tr>
+      <td colspan="2" align="center"><b>AE (GOPS/kLUT)</b></td>
+      <td align="center">0.242</td>
+      <td align="center">0.198</td>
+      <td align="center">0.236</td>
+      <td align="center">1.247</td>
+      <td align="center">5.077</td>
+      <td align="center"><b>1.270</b></td>
+    </tr>
+  </tbody>
+</table>
+
+</div>
 
 ### Chi tiết Kết quả Mô phỏng RTL Thực tế trên 9 Lớp Khuyết tật Wafer (`tb_stem_conv1_all_wafers.v` @ 100 MHz):
 
-| chỉ số Đo lường (Benchmark Metric) | Giá trị trên 1 Tấm Wafer ($64\times 64$) | Giá trị Tổng hợp trên 9 Tấm Wafer (9 Classes) |
+| Chỉ số Đo lường (Benchmark Metric) | Giá trị trên 1 Tấm Wafer (64 × 64) | Giá trị Tổng hợp trên 9 Tấm Wafer (9 Classes) |
 | :--- | :---: | :---: |
-| **Dung lượng Ảnh Wafer nạp vào (Input Bytes)** | **4,096 Bytes** ($4.00\text{ KiB}$) | **36,864 Bytes** ($36.00\text{ KiB}$) |
-| **Dung lượng Feature Map xuất ra (Output Bytes)** | **262,144 Bytes** ($256.00\text{ KiB}$) | **2,359,296 Bytes** ($2.25\text{ MiB}$) |
-| **Tổng số phép tính nhân-tích lũy (MACs / OPs)** | **2,359,296 MACs** ($4.72\text{ MOPs}$) | **21,233,664 MACs** ($42.47\text{ MOPs}$) |
+| **Dung lượng Ảnh Wafer nạp vào (Input Bytes)** | **4,096 Bytes** (4.00 KiB) | **36,864 Bytes** (36.00 KiB) |
+| **Dung lượng Feature Map xuất ra (Output Bytes)** | **262,144 Bytes** (256.00 KiB) | **2,359,296 Bytes** (2.25 MiB) |
+| **Tổng số phép tính nhân-tích lũy (MACs / OPs)** | **2,359,296 MACs** (4.72 MOPs) | **21,233,664 MACs** (42.47 MOPs) |
 | **Số chu kỳ xung nhịp thực thi (Clock Cycles)** | **4,169 cycles** | **37,521 cycles** |
-| **Thời gian thực thi phần cứng ($t$ @ 100 MHz)** | **$41.69\ \mu\text{s}$** ($0.00004169\text{ s}$) | **$375.21\ \mu\text{s}$** ($0.00037521\text{ s}$) |
-| **Băng thông nạp ảnh đầu vào (Input Throughput)** | **$98,248,980.57\text{ Bytes/s}$** (**$98.25\text{ MB/s}$**) | **$98,248,980.57\text{ Bytes/s}$** (**$98.25\text{ MB/s}$**) |
-| **Băng thông xuất Feature Map (Output Throughput)** | **$6,287,934,756.54\text{ Bytes/s}$** (**$6.29\text{ GB/s}$**) | **$6,287,934,756.54\text{ Bytes/s}$** (**$6.29\text{ GB/s}$**) |
+| **Thời gian thực thi phần cứng (t @ 100 MHz)** | **41.69 μs** (0.00004169 s) | **375.21 μs** (0.00037521 s) |
+| **Băng thông nạp ảnh đầu vào (Input Throughput)** | **98,248,980.57 Bytes/s** (**98.25 MB/s**) | **98,248,980.57 Bytes/s** (**98.25 MB/s**) |
+| **Băng thông xuất Feature Map (Output Throughput)** | **6,287,934,756.54 Bytes/s** (**6.29 GB/s**) | **6,287,934,756.54 Bytes/s** (**6.29 GB/s**) |
 | **Tỷ lệ so khớp Bit-Accurate với Python AI Model** | **262,144 / 262,144 (100.0000%)** | **2,359,296 / 2,359,296 (100.0000%)** |
 
-### Danh mục Tài liệu Tham khảo (100% Open Access trên tập dữ liệu WM-811K):
+### Danh mục Tài liệu Tham khảo FPGA (100% Open Access):
 
-1. **[1] R. Patel, P. Tyagi, S. Mittal, and R. Singhal**, *"An FPGA-based INT8 MobileNetV2 Accelerator Integrated with a RISC-V SoC for Real-Time Semiconductor Wafer Defect Detection,"* in **Proc. IEEE Computer Society Annual Symposium on VLSI (ISVLSI)**, 2026. [Open Access Full-Text (ResearchGate)](https://www.researchgate.net/publication/381180214_An_FPGA-based_INT8_MobileNetV2_Accelerator_Integrated_with_a_RISC-V_SoC_for_Real-Time_Semiconductor_Wafer_Defect_Detection)
-2. **[2] E. Shin and C. D. Yoo**, *"Efficient Convolutional Neural Networks for Semiconductor Wafer Bin Map Classification,"* **Sensors** (MDPI), vol. 23, no. 4, art. 1926, 2023. [Open Access DOI: 10.3390/s23041926](https://doi.org/10.3390/s23041926) | [NIH PMC9960339](https://pmc.ncbi.nlm.nih.gov/articles/PMC9960339/)
-3. **[3] SemiWaferNet Authors**, *"SemiWaferNet: Efficient Semi-Supervised Hybrid CNN–Transformer Models for Wafer Defect Classification and Segmentation,"* **Electronics** (MDPI), vol. 15, no. 7, art. 1437, 2026. [Open Access DOI: 10.3390/electronics15071437](https://doi.org/10.3390/electronics15071437)
-4. **[4] PSS-HNet Authors**, *"Integrating Local and Global Features for Wafer Defect Pattern Classification via Sequential Hybrid Architecture,"* **Processes** (MDPI), vol. 14, no. 7, art. 1134, 2026. [Open Access DOI: 10.3390/pr14071134](https://doi.org/10.3390/pr14071134)
-5. **[5] WM-PeleeNet & FCS-VMamba**:
-   - *"Wafer map defect patterns classification based on a lightweight network and data augmentation (WM-PeleeNet),"* **CAAI Transactions on Intelligence Technology** (IET / Wiley Open Access). [Open Access DOI: 10.1049/cit2.12126](https://doi.org/10.1049/cit2.12126)
-   - Y. Zhang et al., *"Wafer Defect Recognition for Industrial Inspection: FCS-VMamba Model and Experimental Validation,"* **Journal of Imaging** (MDPI), vol. 12, no. 4, art. 142, 2026. [Open Access DOI: 10.3390/jimaging12040142](https://doi.org/10.3390/jimaging12040142)
-   - Y.-Y. Bao, E.-C. Li, H.-Q. Yang, and B.-B. Jia, *"Wafer Map Defect Classification Using Autoencoder-Based Data Augmentation and Convolutional Neural Network,"* **arXiv Preprint**, 2024. [Open Access arXiv:2411.11029](https://arxiv.org/abs/2411.11029)
+1. **[1] Z. Wang, G. Chen, W. Sun, X. Wu, L. Zheng, Y. Zhang, and Q. Liu**, *"An Efficient Detection Method for Wafer-Test-Induced Defects,"* **Electronics** (MDPI), vol. 14, no. 23, art. 4664, Nov. 2025. [Open Access DOI: 10.3390/electronics14234664](https://doi.org/10.3390/electronics14234664)
+2. **[2] Sensors Authors**, *"FPGA-Based CNN Acceleration on Zynq-7020 for Embedded Ship Recognition in Unmanned Surface Vehicles,"* **Sensors** (MDPI), vol. 26, no. 5, art. 1626, 2026. [Open Access DOI: 10.3390/s26051626](https://doi.org/10.3390/s26051626)
+3. **[3] mNet2FPGA Authors**, *"mNet2FPGA: A Design Flow for Mapping a Fixed-Point CNN to Zynq SoC FPGA,"* **Electronics** (MDPI), vol. 9, no. 11, art. 1823, 2020. [Open Access DOI: 10.3390/electronics9111823](https://doi.org/10.3390/electronics9111823)
+4. **[4] B. Li, L. Yang, J. Song, H. Chen, S. Wu, T. Li, Y. Liang, and J. Zhang**, *"Optimized FPGA Architecture for CNN-Driven Subsurface Geotechnical Defect Detection,"* **Electronics** (MDPI), vol. 14, no. 13, art. 2585, 2025. [Open Access DOI: 10.3390/electronics14132585](https://doi.org/10.3390/electronics14132585)
+5. **[5] Micromachines Authors**, *"An FPGA-Based YOLOv5 Accelerator for Real-Time Industrial Vision Applications,"* **Micromachines** (MDPI), vol. 15, no. 9, art. 1164, 2024. [Open Access DOI: 10.3390/mi15091164](https://doi.org/10.3390/mi15091164)
 
 ---
 
