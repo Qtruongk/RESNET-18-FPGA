@@ -77,7 +77,9 @@ module post_proc_lane (
     // =========================================================================
     // Stage 3 Logic: Arithmetic Right Shift, Saturation, Residual Add & ReLU
     // =========================================================================
-    wire signed [47:0] shifted_val = s2_mul_reg >>> shift_amt_d2;
+    wire signed [47:0] round_offset = (shift_amt_d2 > 5'd0) ? (48'sd1 <<< (shift_amt_d2 - 1)) : 48'sd0;
+    wire signed [47:0] rounded_val  = s2_mul_reg + round_offset;
+    wire signed [47:0] shifted_val  = rounded_val >>> shift_amt_d2;
 
     // Saturation clipping to INT8 [-128, 127]
     reg signed [7:0] clipped_y2;
